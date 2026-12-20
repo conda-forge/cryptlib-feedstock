@@ -6,11 +6,12 @@ package:
   version: {{ version }}
 
 source:
-  url: https://cryptlib-release.s3-ap-southeast-1.amazonaws.com/{{ name }}{{ version | replace(".", "") }}.zip
-  sha256: ba34d50be7061b59d3cd49ff36c6c12603c3e23b9354b61d818ff8fd8843893a
+  # The release zips on S3 now return 404; the GitHub tag is the stable source
+  url: https://github.com/cryptlib/cryptlib/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: 5db00f51799eb22cc8f1605defc1f51c42441c68b687c085e08ce17899f8e152
   patches:
-    - 0001-Add-missing-include.patch
-    - 0002-Use-cf-compiler.patch
+    # Make tools/getcompiler.sh return $CC instead of picking a system compiler
+    - 0001-Use-cf-compiler.patch
 
 build:
   number: 0
