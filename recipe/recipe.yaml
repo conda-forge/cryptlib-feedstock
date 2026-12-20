@@ -16,7 +16,7 @@ source:
     - 0001-Use-cf-compiler.patch
 
 build:
-  number: 0
+  number: 1
   skip:
     - win
 

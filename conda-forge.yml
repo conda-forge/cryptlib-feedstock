@@ -1,5 +1,10 @@
-os_version:
-  linux_64: cos7
+build_platform:
+  linux_aarch64: linux_aarch64
+  osx_arm64: osx_arm64
+provider:
+  linux_aarch64: github_actions
+  linux_ppc64le: default
+  osx_arm64: default
 github:
   branch_name: main
   tooling_branch_name: main
