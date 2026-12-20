@@ -1,0 +1,50 @@
+schema_version: 1
+
+context:
+  version: "3.4.8"
+
+package:
+  name: cryptlib
+  version: ${{ version }}
+
+source:
+  # The release zips on S3 now return 404; the GitHub tag is the stable source
+  url: https://github.com/cryptlib/cryptlib/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 5db00f51799eb22cc8f1605defc1f51c42441c68b687c085e08ce17899f8e152
+  patches:
+    # Make tools/getcompiler.sh return $CC instead of picking a system compiler
+    - 0001-Use-cf-compiler.patch
+
+build:
+  number: 0
+  skip:
+    - win
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    # Required for sys/auxv.h
+    - make
+    - sed
+  host:
+    - zlib
+  run_exports:
+    - ${{ pin_subpackage('cryptlib', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: osx
+        then: test -f $PREFIX/lib/libcl.${{ (version | split("."))[:2] | join(".") }}.dylib
+      - if: not osx
+        then: test -f $PREFIX/lib/libcl.so
+
+about:
+  license: Sleepycat
+  license_file: COPYING
+  summary: A high-level security interface toolkit providing encryption and authentication
+  homepage: https://www.cs.auckland.ac.nz/~pgut001/cryptlib/
+
+extra:
+  recipe-maintainers:
+    - chrisburr
