@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.4.8"
+  version: "3.4.9.6"
 
 package:
   name: cryptlib
@@ -10,13 +10,13 @@ package:
 source:
   # The release zips on S3 now return 404; the GitHub tag is the stable source
   url: https://github.com/cryptlib/cryptlib/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 5db00f51799eb22cc8f1605defc1f51c42441c68b687c085e08ce17899f8e152
+  sha256: 214d009221d8937da8d24b1b8708542f3d5065baa4e9a42fa6ccfcaea3627a4f
   patches:
     # Make tools/getcompiler.sh return $CC instead of picking a system compiler
     - 0001-Use-cf-compiler.patch
 
 build:
-  number: 1
+  number: 0
   skip:
     - win
 
